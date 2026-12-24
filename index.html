@@ -334,8 +334,8 @@ $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.
  if(manual!=null)setDark(manual=='1');else auto();setInterval(auto,60000);
  $('dk').onclick=()=>{const v=!document.body.classList.contains('dark');manual=v?'1':'0';try{sessionStorage.setItem('nahda-dark',manual)}catch(e){}setDark(v)};
  /* شاشة المبنى: صور الطلاب مع باب التسجيل والرقم */
- const SC=['english','fun','football','trade','pc','tennis'].map(k=>{const i=new Image();i.src='img/scr-'+k+'.jpg';return i}),seen=new Map();
- window.QFAd=(o,n,t)=>{if(!seen.has(n))seen.set(n,seen.size);const im=SC[seen.get(n)%SC.length],P=566,H=364,X=P+165;
+ const SC=Array.from({length:18},(_,k)=>{const i=new Image();i.src='img/scr-'+k+'.jpg';return i}),EV=2.4;/* مدة الصورة بالثواني، نفس Ft في live/scene.js */
+ window.QFAd=(o,n,t,a)=>{const N=SC.length,im=SC[((Math.round((a-t)/EV)%N)+N)%N],P=566,H=364,X=P+165;
   o.fillStyle='#24246e';o.fillRect(0,0,896,424);if(im.complete&&im.naturalWidth)o.drawImage(im,0,0,P,H);o.fillStyle='#ffd86b';o.fillRect(P,0,6,H);
   o.save();o.textAlign='center';o.textBaseline='middle';o.direction='rtl';o.fillStyle='#fff';o.font='700 70px "Alexandria","Cairo",sans-serif';o.fillText('فُتح باب',X,78);o.fillText('التسجيل',X,166);
   o.fillStyle='#d9a92c';o.beginPath();o.roundRect(P+20,236,296,84,16);o.fill();o.direction='ltr';o.fillStyle='#07072a';o.font='800 50px "Alexandria","Cairo",sans-serif';o.fillText('0533644477',X+3,280,276);o.restore();return true};
@@ -358,7 +358,7 @@ $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.
    box.classList.toggle('fly',p>.03);box.classList.toggle('near',p>.32);say('b1',win(p,.15,.21,.28,.33));say('b2',win(p,.41,.46,.54,.58));say('b3',win(p,.67,.72,.79,.84));$('hint').style.opacity=1-cl(p/.05);
    const d=ez(cl((p-.87)/.1));$('door').style.visibility=d>0?'visible':'hidden';$('door').style.clipPath=`inset(0 ${50-50*d}%)`;$('door').firstChild.style.scale=1.35-.35*d;$('door').lastChild.style.opacity=cl((p-.955)/.03)};
   const step=()=>{raf=0;const a=p;p+=(q-p)*.14;if(Math.abs(q-p)<.0004)p=q;paint();if(on&&p!=q)raf=requestAnimationFrame(step)},read=()=>{q=cl(scrollY/Math.max(1,T.offsetHeight-innerHeight));if(!on)p=q;if(!raf)raf=requestAnimationFrame(step)};
-  document.documentElement.classList.add('cine');addEventListener('scroll',read,{passive:true});addEventListener('resize',read);new IntersectionObserver(e=>{on=e[0].isIntersecting;read()}).observe(T);read()}
+  document.documentElement.classList.add('cine');addEventListener('scroll',read,{passive:true});addEventListener('resize',read);new IntersectionObserver(e=>{on=e[0].isIntersecting;read()}).observe(T);read();setInterval(()=>{if(on&&!document.hidden&&window.school3d)school3d._t.touch()},9000)}
  Promise.race([Promise.all(['700 60px Alexandria','600 40px Alexandria'].map(f=>document.fonts.load(f,'فتح 0'))),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(start);}
 $('sb').onclick=()=>{const v=$('i2').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s()-]/g,'');$('i2').setCustomValidity(!v||/^\+?\d{9,15}$/.test(v)?'':'اكتب رقم جوال صحيحًا، مثل 0533644477')};
 $('i2').oninput=()=>$('i2').setCustomValidity('');
