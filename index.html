@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel='icon' href='img/logo-mark.png'><script>if('scrollRestoration' in history)history.scrollRestoration='manual';try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}</script>
 <title>مدارس نهضة التعليم</title>
+<script>/* ليل أو نهار حسب شروق الشمس وغروبها في الدمام، واختيار الزائر من الزر يغلب */
+function qfNight(){const d=new Date(Date.now()+108e5),h=d.getUTCHours()+d.getUTCMinutes()/60,n=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5,b=6.283*(n-81)/364,noon=11.66-(9.87*Math.sin(2*b)-7.53*Math.cos(b)-1.5*Math.sin(b))/60,half=6.07-.81*Math.cos(6.283*(n+10)/365);return h<noon-half||h>noon+half}
+function qfDark(){let m=null;try{m=sessionStorage.getItem('nahda-dark')}catch(e){}return m==null?qfNight():m=='1'}</script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="claude:search" content="نموذج موقع مدارس نهضة التعليم الأهلية للبنين بالدمام. يبدأ بمشهد حي ثلاثي الأبعاد لمبنى المدرسة يديره الزائر ويقرّبه، وبعده جولة موجَّهة بالصور بين المدخل والفصل والمسبح والملعب والقاعة، ثم المساران الوطني والدولي والأخبار والرسوم ونموذج التسجيل. ألوانه بنفسجي وكحلي وبيج. School website prototype with a 3D building and virtual tour.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -243,6 +246,7 @@ main>section:not(#top){border-top:1px solid var(--line)}
 .hello,#go3{transition:opacity .25s,visibility .25s,background .2s}.calm .hello:not(:focus-within),.calm #go3{opacity:0;visibility:hidden}.calm .hello:not(:focus-within) .btn{pointer-events:none}
 .hello,#school3d:not(.live) .hello{--ht:clamp(76px,10vh,108px)}.hello{top:var(--ht)}#school3d:not(.live) .hello{top:0;padding-top:var(--ht)}
 @media(max-width:700px){.hello,#school3d:not(.live) .hello{--ht:64px}.hello{padding-inline:10px}.hello h1{font-size:clamp(19px,6.3vw,32px);white-space:nowrap}#school3d .qflv .zl{max-height:calc(100% - 100px);overflow-y:auto;overscroll-behavior:contain}.hello p{margin:0 auto 10px;font-size:14.5px}.hello .btn{min-height:44px;padding-block:0}}
+#life .soc{padding-bottom:clamp(40px,5vw,64px)}
 .flyon .hello{visibility:hidden}.bt{padding-bottom:clamp(96px,14vh,130px)}#door>div{padding-bottom:clamp(100px,16vh,150px)}.flyon #go3{background:#14143fd9;color:#fff}
 .off{justify-self:start;padding:8px 20px;border-radius:99px;background:#ffd86b;color:#1b1c57;font:700 clamp(19px,1.8vw,24px)/1.5 "Alexandria",sans-serif}
 /* شريط الأقسام: ثابت أعلى الشاشة على الجوال ويوضح القسم الحالي */
@@ -264,7 +268,7 @@ body.dark .mb .btn:not(.o){color:#fff}
 .tr article{min-height:480px}section{padding-block:56px}#about .vis2 .slot{min-height:0}.rw button{height:150px}}
 </style>
 </head>
-<body>
+<body><script>if(qfDark())document.body.classList.add('dark')</script>
 <div id="cur" aria-hidden="true"><img src="img/logo-mark.png" alt="" width="58" height="102"><b></b></div>
 <header><div class="in">
  <a class="logo" href="#top"><img src="img/logo-mark.png" alt="" width="25" height="44"><span>مدارس نهضة التعليم<small>Education Renaissance Schools</small></span></a>
@@ -275,7 +279,7 @@ body.dark .mb .btn:not(.o){color:#fff}
 </div></header>
 <main>
 <section id="top"><div id="school3d">
- <picture><source id="stm" media="(max-width:700px)" srcset="img/hero-m.webp"><img id="still" fetchpriority="high" src="img/hero.webp" alt="مجسم مبنى مدارس نهضة التعليم الأهلية"></picture>
+ <picture><source id="stm" media="(max-width:700px)"><img id="still" fetchpriority="high" alt="مجسم مبنى مدارس نهضة التعليم الأهلية"></picture><script>{const z=document.body.classList.contains('dark')?'-n':'';document.getElementById('stm').srcset='img/hero-m'+z+'.webp';document.getElementById('still').src='img/hero'+z+'.webp'}</script>
  <div class="hello"><h1 aria-label="مدارس نهضة التعليم الأهلية"><span>مدارس</span> <span>نهضة</span> <span>التعليم</span> <span>الأهلية</span></h1><p>بنين، في حي النهضة بالدمام. الابتدائية والمتوسطة والثانوية.</p><div><a class="btn" href="#join">سجّل الآن</a><a class="btn o" href="#tour">ابدأ الجولة</a></div></div>
  <div class="bt" id="b1"><h2>ثلاث مراحل في مبنى واحد</h2><p>الابتدائية يمينًا، والمتوسطة والثانوية يسارًا، والروضة والبنات قريبًا في المبنى الخلفي.</p></div>
  <div class="bt" id="b2"><h2>باب التسجيل مفتوح</h2><p><a href="tel:0533644477" dir="ltr">0533644477</a></p></div>
@@ -386,14 +390,15 @@ $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.
 /* ===== المشهد الحي لمبنى المدرسة ===== */
 {const box=$('school3d'),showPhoto=()=>{box.classList.remove('live');$('go3').hidden=true};
  const riyadh=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());return +p[0].value%24+ +p[2].value/60};
- let manual=null;try{manual=sessionStorage.getItem('nahda-dark')}catch(e){}
  const setDark=v=>{const z=v?'-n':'';if(!$('still').src.endsWith('hero'+z+'.webp')){$('stm').srcset='img/hero-m'+z+'.webp';$('still').src='img/hero'+z+'.webp'}document.body.classList.toggle('dark',v);$('dk').setAttribute('aria-pressed',v);$('dk').textContent=v?'الوضع الفاتح':'الوضع الداكن'};
- /* إضاءة المبنى تتبع زر الوضع الداكن وحده: نهار في الفاتح، وليل في الداكن، ولا تتغير مع النزول */
+ /* إضاءة المبنى تتبع وضع الصفحة: نهار في الفاتح، وليل في الداكن، ولا تتغير مع النزول */
  let hN=null,hF=0;const goal=()=>document.body.classList.contains('dark')?20.5:Math.max(7,Math.min(16.5,riyadh())),
   put=()=>{const S=window.school3d&&school3d._t;if(S){S.hour=Math.round(hN*4)/4;S.touch()}},
   sun=()=>{const a=hN,b=goal();cancelAnimationFrame(hF);if(a==null||still||Math.abs(a-b)<1){hN=b;return put()}const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/900);hN=a+(b-a)*k;put();if(k<1)hF=requestAnimationFrame(f)};hF=requestAnimationFrame(f)};
- setDark(manual=='1');hN=goal();setInterval(sun,60000);
- $('dk').onclick=()=>{const v=!document.body.classList.contains('dark');manual=v?'1':'0';try{sessionStorage.setItem('nahda-dark',manual)}catch(e){}setDark(v);sun()};
+ setDark(qfDark());hN=goal();
+ /* لا يتغير الوضع أثناء التصفح، بل عند العودة إلى الصفحة بعد غياب نصف ساعة أو أكثر */
+ let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>18e5&&qfDark()!=document.body.classList.contains('dark')){setDark(qfDark());sun()}});setInterval(sun,60000);
+ $('dk').onclick=()=>{const v=!document.body.classList.contains('dark');try{sessionStorage.setItem('nahda-dark',v?'1':'0')}catch(e){}setDark(v);sun()};
  /* شاشة المبنى: صور الطلاب مع باب التسجيل والرقم */
  const SC=[],EV=2.4,get=k=>{if(!SC[k]){SC[k]=new Image();SC[k].src='img/scr-'+k+'.webp'}return SC[k]},ok=i=>i&&i.complete&&i.naturalWidth;let lastS=null;
  /* تُحمَّل صورة الشاشة عند دورها، والتالية معها */
