@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel='icon' href='img/logo-mark.png'><script>if('scrollRestoration' in history)history.scrollRestoration='manual'</script>
+<link rel='icon' href='img/logo-mark.png'><script>if('scrollRestoration' in history)history.scrollRestoration='manual';try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}</script>
 <title>مدارس نهضة التعليم</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="claude:search" content="نموذج موقع مدارس نهضة التعليم الأهلية للبنين بالدمام. يبدأ بمشهد حي ثلاثي الأبعاد لمبنى المدرسة يديره الزائر ويقرّبه، وبعده جولة موجَّهة بالصور بين المدخل والفصل والمسبح والملعب والقاعة، ثم المساران الوطني والدولي والأخبار والرسوم ونموذج التسجيل. ألوانه بنفسجي وكحلي وبيج. School website prototype with a 3D building and virtual tour.">
@@ -322,7 +322,10 @@ body.dark .mb .btn:not(.o){color:#fff}
 {
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,SITE='https://nahda.edu.sa/storage/app/public/',MB=matchMedia('(max-width:900px),(hover:none)').matches,base=u=>u.replace(/^img\//,'').replace(/\.\w+$/,''),big=u=>MB?'img/m/'+base(u)+'.webp':u,tiny=u=>'img/st/'+base(u)+'.webp';
 /* تفتح الصفحة من أولها دائمًا: أي قفزة قبل أن يلمس الزائر الصفحة (استرجاع موضع قديم) تُلغى */
-if(!location.hash){let mine=false;const up=()=>{if(!mine&&scrollY>0)scrollTo({top:0,behavior:'instant'})},own=()=>{mine=true;removeEventListener('scroll',up)};for(const e of ['touchstart','pointerdown','wheel','keydown','hashchange'])addEventListener(e,own,{passive:true,capture:true,once:true});addEventListener('scroll',up,{passive:true});up();setTimeout(own,15000)}
+{let mine=false;const up=()=>{if(!mine&&scrollY>0)scrollTo({top:0,behavior:'instant'})},own=()=>{mine=true;removeEventListener('scroll',up)};for(const e of ['touchstart','pointerdown','wheel','keydown','hashchange'])addEventListener(e,own,{passive:true,capture:true,once:true});addEventListener('scroll',up,{passive:true});up();setTimeout(own,15000)}
+/* روابط الأقسام تنقل الزائر دون إضافة اسم القسم إلى عنوان الصفحة، حتى يفتح أي رابط منسوخ من أول الصفحة */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;const t=document.getElementById(a.hash.slice(1));if(!t)return;e.preventDefault();if(t.id=='top')return scrollTo({top:0,behavior:still?'instant':'smooth'});
+ t.scrollIntoView();let y=-1,n=0;const w=setInterval(()=>{if(scrollY!=y&&n++<25){y=scrollY;return}clearInterval(w);const d=t.getBoundingClientRect().top-parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);if(Math.abs(d)>6&&Math.abs(d)<900)scrollBy({top:d,behavior:'instant'})},120);for(const v of ['touchstart','wheel'])addEventListener(v,()=>clearInterval(w),{once:true,passive:true})})
 /* ===== المحتوى: عدّل من هنا ===== */
 const MO=[['l1','img/s-football.jpg','مباريات على ملعب المدرسة','b'],['l2','img/s-mic.jpg','اليوم العالمي للغة العربية','t'],['l3','img/s-trade.jpg','التاجر الصغير',''],['l4','img/s-run.jpg','سباق الجري',''],['l5','img/p-s9.jpg','تعلم السباحة','w2'],['l6','img/s-fun.jpg','التعلم بالمرح',''],['l7','img/s-tennis.jpg','اليوم المفتوح','']];
 /* الفيديوهات: اسم الملف داخل فولدر video (وغلافه img/v<الرقم>.jpg)، ثم العنوان */
