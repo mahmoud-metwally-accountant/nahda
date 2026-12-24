@@ -325,7 +325,7 @@ $('seg').innerHTML=Object.keys(FE).map(k=>`<button data-k="${k}"><strong>${k}</s
 const fee=k=>{for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.k==k);$('i4').value=k};fee('الابتدائية');
 $('seg').onclick=e=>{const b=e.target.closest('button');if(b)fee(b.dataset.k)};
 $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('on'));$('nav').onclick=()=>{$('nav').classList.remove('on');$('menu').setAttribute('aria-expanded',false)};
-/* ===== المشهد الحي لمبنى المدرسة (من «قيد فريد») ===== */
+/* ===== المشهد الحي لمبنى المدرسة ===== */
 {const box=$('school3d'),showPhoto=()=>box.classList.remove('live');
  const riyadh=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());return +p[0].value%24+ +p[2].value/60};
  let manual=null;try{manual=sessionStorage.getItem('nahda-dark')}catch(e){}
