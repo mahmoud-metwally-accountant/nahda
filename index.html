@@ -223,6 +223,7 @@ body.dark{--panel:#191a4a;--tint:#14153f;--bg:#0d0e2c}body.dark .ft3 b{color:#d9
 #door{position:absolute;z-index:7;inset:0;visibility:hidden;clip-path:inset(0 50%)}#door img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}#door>div{position:absolute;inset:0;display:grid;place-items:end center;padding:0 20px clamp(50px,11vh,110px);background:linear-gradient(transparent 45%,#0f1036e6);opacity:0}#door h2{color:#fff;font-size:clamp(36px,6vw,84px);line-height:1.25;margin:0;text-align:center}
 .hint{position:absolute;z-index:5;bottom:26px;left:50%;transform:translateX(-50%);color:#fff;font-size:16px;font-weight:600;white-space:nowrap;padding:11px 20px;border-radius:99px;background:#14143fc7;pointer-events:none}.hint i{display:inline-block;width:9px;height:9px;margin-inline-start:12px;border:solid #fff;border-width:0 2px 2px 0;rotate:45deg;animation:hn 1.2s infinite alternate ease-in-out}@keyframes hn{to{translate:0 6px}}
 #school3d .qflv>:not(canvas){transition:opacity .35s}#school3d.fly .qflv>:is(.zb,.shd,.zl){opacity:0;pointer-events:none}#school3d.near .qflv>:not(canvas){opacity:0!important;visibility:hidden;pointer-events:none}header:not(.on)::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;background:linear-gradient(#0f1036c9,transparent);pointer-events:none}@media(min-aspect-ratio:1/1){.cine #b2{display:none}}#school3d.fly .hello{pointer-events:none}
+body.dark #fm{background:#191a4a;color:#eceafb}body.dark #fm :is(input,select){background:#12133a;border-color:#4a4c8a;color:#eceafb}body.dark #fm #done{color:#d9bfe2}body.dark #door img{filter:brightness(.6)}#dk{color-scheme:light}
 </style>
 </head>
 <body>
@@ -240,7 +241,7 @@ body.dark{--panel:#191a4a;--tint:#14153f;--bg:#0d0e2c}body.dark .ft3 b{color:#d9
  <div class="hello"><h1 aria-label="مدارس نهضة التعليم الأهلية"><span>مدارس</span> <span>نهضة</span> <span>التعليم</span> <span>الأهلية</span></h1><p>بنين، في حي النهضة بالدمام. الابتدائية والمتوسطة والثانوية.</p><div><a class="btn" href="#join">سجّل الآن</a><a class="btn o" href="#tour">ابدأ الجولة</a></div></div>
  <div class="bt" id="b1"><h2>ثلاث مراحل في مبنى واحد</h2><p>الابتدائية يمينًا، والمتوسطة والثانوية يسارًا، والروضة والبنات قريبًا في المبنى الخلفي.</p></div>
  <div class="bt" id="b2"><h2>باب التسجيل مفتوح</h2><p><a href="tel:0533644477" dir="ltr">0533644477</a></p></div>
- <div class="bt" id="b3"><h2>صباح الخير، تفضّلوا بالدخول</h2></div>
+ <div class="bt" id="b3"><h2>أهلًا وسهلًا، تفضّلوا بالدخول</h2></div>
  <div id="door" aria-hidden="true"><img src="img/r-hall.jpg" alt=""><div><h2>أهلًا بكم في نهضة التعليم</h2></div></div>
  <div class="hint" id="hint" aria-hidden="true">انزلوا لتدخلوا المدرسة<i></i></div>
 </div></section>
@@ -330,9 +331,12 @@ $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.
  const riyadh=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());return +p[0].value%24+ +p[2].value/60};
  let manual=null;try{manual=sessionStorage.getItem('nahda-dark')}catch(e){}
  const setDark=v=>{document.body.classList.toggle('dark',v);$('dk').setAttribute('aria-pressed',v);$('dk').textContent=v?'الوضع الفاتح':'الوضع الداكن'};
- const auto=()=>{if(manual==null){const h=riyadh();setDark(h>=18||h<5.5)}};
- if(manual!=null)setDark(manual=='1');else auto();setInterval(auto,60000);
- $('dk').onclick=()=>{const v=!document.body.classList.contains('dark');manual=v?'1':'0';try{sessionStorage.setItem('nahda-dark',manual)}catch(e){}setDark(v)};
+ /* إضاءة المبنى تتبع زر الوضع الداكن وحده: نهار في الفاتح، وليل في الداكن، ولا تتغير مع النزول */
+ let hN=null,hF=0;const goal=()=>document.body.classList.contains('dark')?20.5:Math.max(7,Math.min(16.5,riyadh())),
+  put=()=>{const S=window.school3d&&school3d._t;if(S){S.hour=Math.round(hN*4)/4;S.touch()}},
+  sun=()=>{const a=hN,b=goal();cancelAnimationFrame(hF);if(a==null||still||Math.abs(a-b)<1){hN=b;return put()}const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/900);hN=a+(b-a)*k;put();if(k<1)hF=requestAnimationFrame(f)};hF=requestAnimationFrame(f)};
+ setDark(manual=='1');hN=goal();setInterval(sun,60000);
+ $('dk').onclick=()=>{const v=!document.body.classList.contains('dark');manual=v?'1':'0';try{sessionStorage.setItem('nahda-dark',manual)}catch(e){}setDark(v);sun()};
  /* شاشة المبنى: صور الطلاب مع باب التسجيل والرقم */
  const SC=Array.from({length:18},(_,k)=>{const i=new Image();i.src='img/scr-'+k+'.jpg';return i}),EV=2.4;/* مدة الصورة بالثواني، نفس Ft في live/scene.js */
  window.QFAd=(o,n,t,a)=>{const N=SC.length,im=SC[((Math.round((a-t)/EV)%N)+N)%N],P=566,H=364,X=P+165;
@@ -345,16 +349,16 @@ $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.
     name:{ar:'مدارس نهضة التعليم الأهلية',en:'Nahdat Al Taaleem Private School',sub:'بنين',subEn:'For Boys',stages:[['المرحلة الابتدائية','Primary'],['المرحلة الابتدائية','Primary School'],['المرحلة الثانوية','High School']]},
     logo:'img/logo-mark.png',ads:Array(6).fill('فتح باب التسجيل - 0533644477'),hol:[],
     values:[{id:0,name:'الابتدائية',t:'',pct:100},{id:1,name:'المتوسطة',t:'',pct:100},{id:2,name:'الثانوية',t:'',pct:100},{id:3,name:'الروضة والبنات',t:'يفتتح قريبًا',pct:0}],
-    onpick:id=>{const k=['الابتدائية','المتوسطة','الثانوية'][id];if(id===''||!k)return;fee(k);$('i4').value=k;$('fees').scrollIntoView()},onready:()=>box.classList.add('live'),onfail:showPhoto})}catch(e){showPhoto()}};
+    onpick:id=>{const k=['الابتدائية','المتوسطة','الثانوية'][id];if(id===''||!k)return;fee(k);$('i4').value=k;$('fees').scrollIntoView()},onready:()=>{box.classList.add('live');put()},onfail:showPhoto})}catch(e){showPhoto()}};
   document.head.appendChild(sc)};
- /* ===== الطيران إلى داخل المدرسة: كل سطر لقطة [موضع النزول، x، y، z، الدوران، الميل، البعد، الساعة] ===== */
- if(!still){const T=$('top'),KF=[[.05],[.25,0,6,0,-.85,.27,128,17.7],[.44,0,12,24,0,.03,29,19.6],[.54,0,12,24,0,.03,27,20.5],[.63,0,11,28,0,.03,21,29.6],[.73,0,3.2,30,0,.03,15,31.6],[.8,0,3.1,30,0,.02,13,32],[.93,0,2.9,30,0,.01,3.4,33]],ez=t=>t*t*(3-2*t),cl=t=>Math.max(0,Math.min(1,t)),win=(p,a,b,c,d)=>Math.min(cl((p-a)/(b-a)),cl((d-p)/(d-c)));
+ /* ===== الطيران إلى داخل المدرسة: كل سطر لقطة [موضع النزول، x، y، z، الدوران، الميل، البعد] ===== */
+ if(!still){const T=$('top'),KF=[[.05],[.25,0,6,0,-.85,.27,128],[.44,0,12,24,0,.03,29],[.54,0,12,24,0,.03,27],[.63,0,11,28,0,.03,21],[.73,0,3.2,30,0,.03,15],[.8,0,3.1,30,0,.02,13],[.93,0,2.9,30,0,.01,3.4]],ez=t=>t*t*(3-2*t),cl=t=>Math.max(0,Math.min(1,t)),win=(p,a,b,c,d)=>Math.min(cl((p-a)/(b-a)),cl((d-p)/(d-c)));
   let p=0,q=0,on=true,raf=0;
-  window.QFCam=e=>{if(p<=KF[0][0])return e;const h0=document.body.classList.contains('dark')?20.5:Math.max(6,Math.min(17.5,riyadh())),A=box.clientWidth/box.clientHeight,wide=Math.max(1,Math.min(2.3,(1.35/A)**.85));
-   const K=KF.map((k,i)=>i?{x:k[1],y:k[2],z:k[3],yaw:k[4],pitch:k[5],dist:k[6]*(i==1?Math.min(1.35,wide):i==7?1:i>3?Math.min(wide,1.45):wide),shift:0,fov:.72,h:Math.max(k[7],h0==20.5&&i<4?20.5:0)}:{...e,yaw:Math.atan2(Math.sin(e.yaw),Math.cos(e.yaw)),h:h0});
-   let i=1;while(i<K.length-1&&p>KF[i][0])i++;const a=K[i-1],b=K[i],t=ez(cl((p-KF[i-1][0])/(KF[i][0]-KF[i-1][0]))),o={...e};for(const n of ['x','y','z','yaw','pitch','shift','fov','h'])o[n]=(a[n]||0)+((b[n]||0)-(a[n]||0))*t;o.dist=a.dist*(b.dist/a.dist)**t;hr=o.h%24;return o};
-  let hr=-1,fq=null;const say=(id,v)=>{const b=$(id);b.style.opacity=v;b.style.visibility=v>.01?'visible':'hidden';b.style.translate='0 '+(1-v)*36+'px'};
-  const paint=()=>{const S=window.school3d&&school3d._t;if(S&&box.classList.contains('live')){S.hour=p<=KF[0][0]?-1:Math.round(hr*4)/4;const R=S.S;if(R){if(p>.02){if(fq==null){fq=R.q;R.q=Math.min(R.q,box.clientWidth*box.clientHeight*Math.min(devicePixelRatio,2)**2>8e5?.75:1)}}else if(fq!=null){R.q=fq;fq=null}}S.touch()}else $('still').style.scale=1+p*.5;
+  window.QFCam=e=>{if(p<=KF[0][0])return e;const A=box.clientWidth/box.clientHeight,wide=Math.max(1,Math.min(2.3,(1.35/A)**.85));
+   const K=KF.map((k,i)=>i?{x:k[1],y:k[2],z:k[3],yaw:k[4],pitch:k[5],dist:k[6]*(i==1?Math.min(1.35,wide):i==7?1:i>3?Math.min(wide,1.45):wide),shift:0,fov:.72}:{...e,yaw:Math.atan2(Math.sin(e.yaw),Math.cos(e.yaw))});
+   let i=1;while(i<K.length-1&&p>KF[i][0])i++;const a=K[i-1],b=K[i],t=ez(cl((p-KF[i-1][0])/(KF[i][0]-KF[i-1][0]))),o={...e};for(const n of ['x','y','z','yaw','pitch','shift','fov'])o[n]=(a[n]||0)+((b[n]||0)-(a[n]||0))*t;o.dist=a.dist*(b.dist/a.dist)**t;return o};
+  let fq=null;const say=(id,v)=>{const b=$(id);b.style.opacity=v;b.style.visibility=v>.01?'visible':'hidden';b.style.translate='0 '+(1-v)*36+'px'};
+  const paint=()=>{const S=window.school3d&&school3d._t;if(S&&box.classList.contains('live')){const R=S.S;if(R){if(p>.02){if(fq==null){fq=R.q;R.q=Math.min(R.q,box.clientWidth*box.clientHeight*Math.min(devicePixelRatio,2)**2>8e5?.75:1)}}else if(fq!=null){R.q=fq;fq=null}}S.touch()}else $('still').style.scale=1+p*.5;
    box.classList.toggle('fly',p>.03);box.classList.toggle('near',p>.32);say('b1',win(p,.15,.21,.28,.33));say('b2',win(p,.41,.46,.54,.58));say('b3',win(p,.67,.72,.79,.84));$('hint').style.opacity=1-cl(p/.05);
    const d=ez(cl((p-.87)/.1));$('door').style.visibility=d>0?'visible':'hidden';$('door').style.clipPath=`inset(0 ${50-50*d}%)`;$('door').firstChild.style.scale=1.35-.35*d;$('door').lastChild.style.opacity=cl((p-.955)/.03)};
   const step=()=>{raf=0;const a=p;p+=(q-p)*.14;if(Math.abs(q-p)<.0004)p=q;paint();if(on&&p!=q)raf=requestAnimationFrame(step)},read=()=>{q=cl(scrollY/Math.max(1,T.offsetHeight-innerHeight));if(!on)p=q;if(!raf)raf=requestAnimationFrame(step)};
