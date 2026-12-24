@@ -334,12 +334,11 @@ $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.
  if(manual!=null)setDark(manual=='1');else auto();setInterval(auto,60000);
  $('dk').onclick=()=>{const v=!document.body.classList.contains('dark');manual=v?'1':'0';try{sessionStorage.setItem('nahda-dark',manual)}catch(e){}setDark(v)};
  /* شاشة المبنى: صور الطلاب مع باب التسجيل والرقم */
- const SC=['mic','football','english','run','tennis','trade'].map(k=>{const i=new Image();i.src='img/scr-'+k+'.jpg';return i}),seen=new Map();
- window.QFAd=(o,n,t,a)=>{if(!seen.has(n))seen.set(n,seen.size);const im=SC[seen.get(n)%SC.length],W=896,H=364,ez=Math.min(1,Math.max(0,t/.6)),k=1-(1-ez)**3;
-  const g=o.createLinearGradient(0,0,W,H);g.addColorStop(0,'#5a2f97');g.addColorStop(1,'#1f2068');o.fillStyle=g;o.fillRect(0,0,W,424);
-  if(im.complete&&im.naturalWidth){o.save();o.beginPath();o.moveTo(0,0);o.lineTo(470,0);o.lineTo(400,H);o.lineTo(0,H);o.clip();const z=Math.max(470/im.naturalWidth,H/im.naturalHeight)*(1.03+Math.max(0,t)*.012),w=im.naturalWidth*z,h=im.naturalHeight*z;o.drawImage(im,(470-w)/2,(H-h)*.22,w,h);o.restore();o.strokeStyle='#ffffffd0';o.lineWidth=6;o.beginPath();o.moveTo(470,0);o.lineTo(400,H);o.stroke()}
-  o.save();o.textAlign='center';o.textBaseline='middle';o.globalAlpha=k;o.direction='rtl';o.fillStyle='#fff';o.font='700 74px "Alexandria","Cairo",sans-serif';o.fillText('فُتح باب',668,82);o.fillText('التسجيل',668,170);
-  o.fillStyle='#ffd86b';o.beginPath();o.roundRect(462,238,412,88,18);o.fill();o.direction='ltr';o.fillStyle='#1f2068';o.font='700 60px "Alexandria","Cairo",sans-serif';o.fillText('0533644477',668,284,384);o.restore();return true};
+ const SC=['english','fun','football','trade','pc','tennis'].map(k=>{const i=new Image();i.src='img/scr-'+k+'.jpg';return i}),seen=new Map();
+ window.QFAd=(o,n,t)=>{if(!seen.has(n))seen.set(n,seen.size);const im=SC[seen.get(n)%SC.length],P=566,H=364,X=P+165;
+  o.fillStyle='#24246e';o.fillRect(0,0,896,424);if(im.complete&&im.naturalWidth)o.drawImage(im,0,0,P,H);o.fillStyle='#ffd86b';o.fillRect(P,0,6,H);
+  o.save();o.textAlign='center';o.textBaseline='middle';o.direction='rtl';o.fillStyle='#fff';o.font='700 70px "Alexandria","Cairo",sans-serif';o.fillText('فُتح باب',X,78);o.fillText('التسجيل',X,166);
+  o.fillStyle='#d9a92c';o.beginPath();o.roundRect(P+20,236,296,84,16);o.fill();o.direction='ltr';o.fillStyle='#07072a';o.font='800 50px "Alexandria","Cairo",sans-serif';o.fillText('0533644477',X+3,280,276);o.restore();return true};
  const start=()=>{const sc=document.createElement('script');sc.src='live/scene.js';sc.onerror=showPhoto;
   sc.onload=()=>{if(!window.QFScene||!QFScene.ok())return showPhoto();
    try{window.school3d=QFScene.mount(box,{field:'school',shape:'nahda',theme:'#2b2d80',frac:.8,
