@@ -240,6 +240,9 @@ main>section:not(#top){border-top:1px solid var(--line)}
 #rows{margin-top:20px;overflow:hidden}#life{padding-inline:0;overflow:hidden}#life .mo{padding-inline:max(5vw,18px);margin-top:14px;border-radius:0}#life .mo .slot{border-radius:12px}
 .soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 #go3{position:absolute;z-index:8;bottom:clamp(20px,4vh,40px);left:50%;transform:translateX(-50%);min-height:52px;padding:0 24px;border:0;border-radius:99px;background:#fff;color:#2b2d80;font-weight:600;white-space:nowrap;box-shadow:0 8px 30px #0006}#go3[hidden]{display:none}#go3:hover{background:#96509c;color:#fff}
+.hello,#go3{transition:opacity .25s,visibility .25s,background .2s}.calm .hello:not(:focus-within),.calm #go3{opacity:0;visibility:hidden}.calm .hello:not(:focus-within) .btn{pointer-events:none}
+.hello,#school3d:not(.live) .hello{--ht:clamp(76px,10vh,108px)}.hello{top:var(--ht)}#school3d:not(.live) .hello{top:0;padding-top:var(--ht)}
+@media(max-width:700px){.hello,#school3d:not(.live) .hello{--ht:64px}.hello{padding-inline:10px}.hello h1{font-size:clamp(19px,6.3vw,32px);white-space:nowrap}#school3d .qflv .zl{max-height:calc(100% - 100px);overflow-y:auto;overscroll-behavior:contain}.hello p{margin:0 auto 10px;font-size:14.5px}.hello .btn{min-height:44px;padding-block:0}}
 .flyon .hello{visibility:hidden}.bt{padding-bottom:clamp(96px,14vh,130px)}#door>div{padding-bottom:clamp(100px,16vh,150px)}.flyon #go3{background:#14143fd9;color:#fff}
 .off{justify-self:start;padding:8px 20px;border-radius:99px;background:#ffd86b;color:#1b1c57;font:700 clamp(19px,1.8vw,24px)/1.5 "Alexandria",sans-serif}
 /* شريط الأقسام: ثابت أعلى الشاشة على الجوال ويوضح القسم الحالي */
@@ -423,6 +426,15 @@ $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.
   const stop=go=>{cancelAnimationFrame(raf);raf=0;if(go)$('tour').scrollIntoView({behavior:'instant'});p=0;paint();document.documentElement.classList.remove('flyon');G.textContent='ادخلوا المدرسة';G.onclick=fly};
   fly=()=>{if(raf)return;if(!dimg.src)dimg.src=big(dimg.dataset.src);document.documentElement.classList.add('flyon');scrollTo({top:0,behavior:'smooth'});G.textContent='تخطَّ وادخل الآن';G.onclick=()=>stop(true);const t0=performance.now(),f=t=>{p=cl((t-t0)/DUR);if(scrollY>box.offsetHeight*.6)return stop(false);paint();if(p<1)raf=requestAnimationFrame(f);else setTimeout(()=>raf&&stop(true),500)};raf=requestAnimationFrame(f)};
   setInterval(()=>{if(!document.hidden&&window.school3d&&scrollY<innerHeight)school3d._t.touch()},9000)}
+ /* الكلام والأزرار تختفي ما دام الزائر يحرّك المدرسة أو يختار مكانًا، وتعود حين يرفع إصبعه */
+ {let from=null,hold=false,tm=0,out=false;const list=()=>{const l=box.querySelector('.qflv .zl');return l&&!l.hidden},hide=()=>{clearTimeout(tm);box.classList.add('calm')},back=ms=>{clearTimeout(tm);tm=setTimeout(()=>{if(!hold&&!list())box.classList.remove('calm')},ms)};
+  box.addEventListener('pointerdown',e=>{if(e.target.closest('.hello .btn,#go3,.qflv .zb,.qflv .zl,.qflv button'))return;if(from&&e.pointerType=='touch'){hold=true;return hide()}from=[e.clientX,e.clientY]},{capture:true,passive:true});
+  box.addEventListener('pointermove',e=>{if(!from||hold)return;const x=Math.abs(e.clientX-from[0]),y=Math.abs(e.clientY-from[1]);if(e.pointerType=='touch'?x>7&&x>y:x+y>7){hold=true;hide()}},{capture:true,passive:true});
+  const up=()=>{if(!from)return;from=null;if(hold){hold=false;back(150)}};for(const n of ['pointerup','pointercancel','blur'])addEventListener(n,up,{capture:true,passive:true});
+  /* لمس أي مكان خارج القائمة يغلقها */
+  const shut=()=>{if(list()){out=true;box.querySelector('.qflv .zl').hidden=true}};document.addEventListener('pointerdown',e=>{if(!e.target.closest('.qflv .zl,.qflv .zb'))shut()},{capture:true,passive:true});addEventListener('keydown',e=>{if(e.key=='Escape')shut()});
+  /* قائمة الأماكن: يبقى المشهد خاليًا حتى تصل الكاميرا إلى المكان المختار */
+  const seen=new MutationObserver(()=>{if(list())hide();else if(box.classList.contains('calm')&&!hold)back(out?150:1900);out=false}),wait=new MutationObserver(()=>{const l=box.querySelector('.qflv .zl');if(l){wait.disconnect();seen.observe(l,{attributes:true,attributeFilter:['hidden']})}});wait.observe(box,{childList:true,subtree:true})}
  /* الجوال: صورة خفيفة أولًا، ثم المجسم في الخلفية. الشاشات الكبيرة: يُحمَّل بعد اكتمال الصفحة */
  const load=()=>Promise.race([Promise.all(['700 60px Alexandria','600 40px Alexandria'].map(f=>document.fonts.load(f,'فتح 0'))),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(start);
  let asked=false;const go=()=>{if(!asked){asked=true;load()}};
