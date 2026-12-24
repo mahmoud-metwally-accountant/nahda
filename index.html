@@ -241,6 +241,7 @@ main>section:not(#top){border-top:1px solid var(--line)}
 .soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 #go3{position:absolute;z-index:8;bottom:clamp(20px,4vh,40px);left:50%;transform:translateX(-50%);min-height:52px;padding:0 24px;border:0;border-radius:99px;background:#fff;color:#2b2d80;font-weight:600;white-space:nowrap;box-shadow:0 8px 30px #0006}#go3[hidden]{display:none}#go3:hover{background:#96509c;color:#fff}
 .flyon .hello{visibility:hidden}.bt{padding-bottom:clamp(96px,14vh,130px)}#door>div{padding-bottom:clamp(100px,16vh,150px)}.flyon #go3{background:#14143fd9;color:#fff}
+.off{justify-self:start;padding:8px 20px;border-radius:99px;background:#ffd86b;color:#1b1c57;font:700 clamp(19px,1.8vw,24px)/1.5 "Alexandria",sans-serif}
 /* شريط الأقسام: ثابت أعلى الشاشة على الجوال ويوضح القسم الحالي */
 #toc{display:none}
 nav a[aria-current=true]{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
@@ -302,7 +303,7 @@ body.dark .mb .btn:not(.o){color:#fff}
 <dialog id="lb" aria-label="عارض الصور"><img id="li" alt="صورة من حياة المدرسة"><div class="ba"><button id="lp">السابقة</button><button id="lc">إغلاق</button><button id="ln">التالية</button></div></dialog>
 <dialog id="vd" aria-label="مشغل الفيديو"><div class="fr" id="vf"></div><div class="ba"><a id="vl" target="_blank" rel="noopener"></a><button id="vc">إغلاق</button></div></dialog>
 
-<section id="fees"><div class="in"><div class="sh"><span class="kn"><b>5</b>الرسوم</span><h2>الرسوم الدراسية</h2><p>الرقم الكبير هو رسوم السنة كاملة بعد الخصم. اضغطوا على مرحلة ابنكم لتُحفظ في نموذج التسجيل.</p></div><div class="ft3" id="seg"></div>
+<section id="fees"><div class="in"><div class="sh"><span class="kn"><b>5</b>الرسوم</span><h2>الرسوم الدراسية</h2><strong class="off">خصم 25%</strong><p>المبالغ المعروضة هي رسوم السنة كاملة بعد الخصم، فلا يُخصم منها مرة أخرى. اضغطوا على مرحلة ابنكم لتُحفظ في نموذج التسجيل.</p></div><div class="ft3" id="seg"></div>
 <div class="bus"><span>النقل ذهابًا وعودة: <b>5,750</b> للعام، <b>2,100</b> للفصل</span><span>النقل في اتجاه واحد: <b>4,000</b> للعام، <b>1,600</b> للفصل</span></div><p class="note">رسوم العام الدراسي 2026-2027، والنقل شامل الضريبة.</p></div></section>
 
 <section id="news"><div class="in"><div class="sh"><span class="kn"><b>6</b>الأخبار</span><h2>آخر الأخبار</h2><p>أحدث ما نشرته المدرسة. اضغطوا على الخبر لمشاهدته على إنستجرام.</p></div><ul class="nw" id="nw"></ul></div></section>
@@ -359,7 +360,7 @@ new IntersectionObserver(e=>$('mb').classList.toggle('off',e[0].isIntersecting),
  $('rows').onclick=e=>{const b=e.target.closest('button');if(b){sh(+b.dataset.g);$('lb').showModal()}};$('lp').onclick=()=>sh(c-1);$('ln').onclick=()=>sh(c+1);$('lc').onclick=()=>$('lb').close();$('lb').onclick=e=>{if(e.target==$('lb'))$('lb').close()};$('lb').onkeydown=e=>{if(e.key=='ArrowLeft')sh(c+1);if(e.key=='ArrowRight')sh(c-1)}}
 {const h=document.querySelector('header'),f=()=>h.classList.toggle('on',scrollY>$('top').offsetHeight-90||$('nav').classList.contains('on'));addEventListener('scroll',f,{passive:true});$('menu').addEventListener('click',()=>setTimeout(f));$('nav').addEventListener('click',()=>setTimeout(f));f()}
 $('nw').innerHTML=NW.map(n=>`<li><a href="https://www.instagram.com/reel/${n[4]}/" target="_blank" rel="noopener"><img src="${big(n[3])}" alt="" loading="lazy"><time>${n[0]}</time><h3>${n[1]}</h3><p>${n[2]}</p></a></li>`).join('');
-$('seg').innerHTML=Object.keys(FE).map(k=>`<button data-k="${k}"><strong>${k}</strong><b>${FE[k][0]}</b><em>ريال بعد الخصم</em><small><span>عند الدفع مقدمًا</span><span>${FE[k][1]}</span></small><small><span>لغير السعودي شاملة الضريبة</span><span>${FE[k][2]}</span></small></button>`).join('');
+$('seg').innerHTML=Object.keys(FE).map(k=>`<button data-k="${k}"><strong>${k}</strong><b>${FE[k][0]}</b><em>ريال بعد خصم 25%</em><small><span>عند الدفع مقدمًا</span><span>${FE[k][1]}</span></small><small><span>لغير السعودي شاملة الضريبة</span><span>${FE[k][2]}</span></small></button>`).join('');
 const fee=k=>{for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.k==k);$('i4').value=k};fee('الابتدائية');
 $('seg').onclick=e=>{const b=e.target.closest('button');if(b)fee(b.dataset.k)};
 $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('on'));$('nav').onclick=()=>{$('nav').classList.remove('on');$('menu').setAttribute('aria-expanded',false)};
