@@ -321,7 +321,8 @@ body.dark .mb .btn:not(.o){color:#fff}
 <script>
 {
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,SITE='https://nahda.edu.sa/storage/app/public/',MB=matchMedia('(max-width:900px),(hover:none)').matches,base=u=>u.replace(/^img\//,'').replace(/\.\w+$/,''),big=u=>MB?'img/m/'+base(u)+'.webp':u,tiny=u=>'img/st/'+base(u)+'.webp';
-if(!location.hash)scrollTo(0,0);
+/* تفتح الصفحة من أولها دائمًا: أي قفزة قبل أن يلمس الزائر الصفحة (استرجاع موضع قديم) تُلغى */
+if(!location.hash){let mine=false;const up=()=>{if(!mine&&scrollY>0)scrollTo({top:0,behavior:'instant'})},own=()=>{mine=true;removeEventListener('scroll',up)};for(const e of ['touchstart','pointerdown','wheel','keydown','hashchange'])addEventListener(e,own,{passive:true,capture:true,once:true});addEventListener('scroll',up,{passive:true});up();setTimeout(own,15000)}
 /* ===== المحتوى: عدّل من هنا ===== */
 const MO=[['l1','img/s-football.jpg','مباريات على ملعب المدرسة','b'],['l2','img/s-mic.jpg','اليوم العالمي للغة العربية','t'],['l3','img/s-trade.jpg','التاجر الصغير',''],['l4','img/s-run.jpg','سباق الجري',''],['l5','img/p-s9.jpg','تعلم السباحة','w2'],['l6','img/s-fun.jpg','التعلم بالمرح',''],['l7','img/s-tennis.jpg','اليوم المفتوح','']];
 /* الفيديوهات: اسم الملف داخل فولدر video (وغلافه img/v<الرقم>.jpg)، ثم العنوان */
