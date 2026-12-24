@@ -35,7 +35,7 @@ header .btn{min-height:44px;padding:0 20px}#menu{display:none;border:1px solid v
 /* المشهد الحي */
 #top{padding:68px 0 0}
 #school3d{position:relative;height:80vh;min-height:460px;overflow:hidden;background:#2b2d80}
-#still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s}
+#still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s,transform .25s ease-out}
 #school3d.live #still{opacity:0;pointer-events:none}
 .hello{position:absolute;inset:clamp(14px,3vh,34px) 0 auto;text-align:center;color:#fff;padding-inline:18px;z-index:3;pointer-events:none}
 .hello h1{font-size:clamp(26px,3.6vw,46px);line-height:1.35;text-shadow:0 2px 16px #14154acc}
@@ -375,12 +375,14 @@ $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.
  setDark(manual=='1');hN=goal();setInterval(sun,60000);
  $('dk').onclick=()=>{const v=!document.body.classList.contains('dark');manual=v?'1':'0';try{sessionStorage.setItem('nahda-dark',manual)}catch(e){}setDark(v);sun()};
  /* شاشة المبنى: صور الطلاب مع باب التسجيل والرقم */
- let SC=[];const EV=2.4;/* مدة الصورة بالثواني، نفس Ft في live/scene.js */
- window.QFAd=(o,n,t,a)=>{const N=SC.length||1,im=SC[((Math.round((a-t)/EV)%N)+N)%N],P=566,H=364,X=P+165;
+ const SC=[],EV=2.4,get=k=>{if(!SC[k]){SC[k]=new Image();SC[k].src='img/scr-'+k+'.webp'}return SC[k]},ok=i=>i&&i.complete&&i.naturalWidth;let lastS=null;
+ /* تُحمَّل صورة الشاشة عند دورها، والتالية معها */
+ const shot=k=>{const i=get(k);get((k+1)%18);if(ok(i))lastS=i;return ok(i)?i:lastS};/* مدة الصورة بالثواني، نفس Ft في live/scene.js */
+ window.QFAd=(o,n,t,a)=>{const N=18,ix=((Math.round((a-t)/EV)%N)+N)%N,im=shot(ix),P=566,H=364,X=P+165;
   o.fillStyle='#24246e';o.fillRect(0,0,896,424);if(im&&im.complete&&im.naturalWidth)o.drawImage(im,0,0,P,H);o.fillStyle='#ffd86b';o.fillRect(P,0,6,H);
   o.save();o.textAlign='center';o.textBaseline='middle';o.direction='rtl';o.fillStyle='#fff';o.font='700 70px "Alexandria","Cairo",sans-serif';o.fillText('فُتح باب',X,78);o.fillText('التسجيل',X,166);
   o.fillStyle='#d9a92c';o.beginPath();o.roundRect(P+20,236,296,84,16);o.fill();o.direction='ltr';o.fillStyle='#07072a';o.font='800 50px "Alexandria","Cairo",sans-serif';o.fillText('0533644477',X+3,280,276);o.restore();return true};
- const start=()=>{SC=Array.from({length:18},(_,k)=>{const i=new Image();i.src='img/scr-'+k+'.webp';return i});const sc=document.createElement('script');sc.src='live/scene.js';sc.onerror=showPhoto;
+ const start=()=>{const sc=document.createElement('script');sc.src='live/scene.js?v=10';sc.onerror=showPhoto;
   sc.onload=()=>{if(!window.QFScene||!QFScene.ok())return showPhoto();
    try{window.school3d=QFScene.mount(box,{field:'school',shape:'nahda',theme:'#2b2d80',frac:.8,
     name:{ar:'مدارس نهضة التعليم الأهلية',en:'Nahdat Al Taaleem Private School',sub:'بنين',subEn:'For Boys',stages:[['المرحلة الابتدائية','Primary'],['المرحلة الابتدائية','Primary School'],['المرحلة الثانوية','High School']]},
@@ -404,9 +406,16 @@ $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.
   const stop=go=>{cancelAnimationFrame(raf);raf=0;if(go)$('tour').scrollIntoView({behavior:'instant'});p=0;paint();document.documentElement.classList.remove('flyon');G.textContent='ادخلوا المدرسة';G.onclick=fly};
   fly=()=>{if(raf)return;if(!dimg.src)dimg.src=big(dimg.dataset.src);document.documentElement.classList.add('flyon');scrollTo({top:0,behavior:'smooth'});G.textContent='تخطَّ وادخل الآن';G.onclick=()=>stop(true);const t0=performance.now(),f=t=>{p=cl((t-t0)/DUR);if(scrollY>box.offsetHeight*.6)return stop(false);paint();if(p<1)raf=requestAnimationFrame(f);else setTimeout(()=>raf&&stop(true),500)};raf=requestAnimationFrame(f)};
   setInterval(()=>{if(!document.hidden&&window.school3d&&scrollY<innerHeight)school3d._t.touch()},9000)}
- /* الجوال: صورة خفيفة فقط، والمجسم يُحمَّل عند الطلب. الشاشات الكبيرة: يُحمَّل بعد اكتمال الصفحة */
+ /* الجوال: صورة خفيفة أولًا، ثم المجسم في الخلفية. الشاشات الكبيرة: يُحمَّل بعد اكتمال الصفحة */
  const load=()=>Promise.race([Promise.all(['700 60px Alexandria','600 40px Alexandria'].map(f=>document.fonts.load(f,'فتح 0'))),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(start);
- if(MB){const G=$('go3');G.hidden=false;G.textContent='شاهدوا المبنى ثلاثي الأبعاد';G.onclick=()=>{G.onclick=null;G.textContent='يجري التحميل…';load()}}else if(document.readyState=='complete')load();else addEventListener('load',load)}
+ let asked=false;const go=()=>{if(!asked){asked=true;load()}};
+ if(MB){/* أول لمسة تحرّك الصورة فورًا حتى يجهز المجسم، والسحب لأعلى ولأسفل يبقى لنزول الصفحة */
+  const im=$('still');let x0=null;box.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;go()},{passive:true});
+  box.addEventListener('touchmove',e=>{if(x0==null||box.classList.contains('live'))return;const d=Math.max(-26,Math.min(26,(e.touches[0].clientX-x0)*.25));im.style.transform=`translateX(${d}px) scale(1.14)`},{passive:true});box.addEventListener('touchend',()=>x0=null,{passive:true});
+  /* يجهز المجسم وحده بعد اكتمال الصفحة ما دام الزائر عند المبنى، ومع توفير البيانات ينتظر اللمس */
+  const quiet=()=>{if(navigator.connection&&navigator.connection.saveData||navigator.deviceMemory<=3)return;let q=performance.now();const m=()=>q=performance.now();addEventListener('scroll',m,{passive:true});addEventListener('touchstart',m,{passive:true});const t=()=>{if(asked)return;if(scrollY<box.offsetHeight*.3&&performance.now()-q>1000)go();else setTimeout(t,400)};setTimeout(t,900)};
+  if(document.readyState=='complete')quiet();else addEventListener('load',quiet)}
+ else if(document.readyState=='complete')go();else addEventListener('load',go)}
 $('sb').onclick=()=>{const v=$('i2').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s()-]/g,'');$('i2').setCustomValidity(!v||/^\+?\d{9,15}$/.test(v)?'':'اكتب رقم جوال صحيحًا، مثل 0533644477')};
 $('i2').oninput=()=>$('i2').setCustomValidity('');
 /* الطلب يفتح محادثة واتساب المدرسة بالبيانات جاهزة، وولي الأمر يضغط إرسال */
