@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel='icon' href='img/logo-mark.png'><script>if('scrollRestoration' in history)history.scrollRestoration='manual';try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}</script>
-<title>مدارس نهضة التعليم</title>
+<title>مدارس نهضة التعليم</title><meta name="ver" content="20261225-1">
+<script>/* إن كانت النسخة المحفوظة في المتصفح قديمة تُفتح الجديدة فورًا قبل أن يلمس الزائر الصفحة */
+{let u=0;for(const k of['touchstart','wheel','keydown','pointerdown'])addEventListener(k,()=>u=1,{once:true,passive:true});const g=t=>(t.match(/name="ver" content="([^"]+)/)||[])[1],m=document.querySelector('meta[name=ver]').content;if(location.protocol!='file:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=g(t);if(!n||n==m)return;try{if(sessionStorage.nv==n)return;sessionStorage.nv=n}catch(e){return}if(!u)location.reload()}).catch(()=>{})}</script>
 <script>/* ليل أو نهار حسب شروق الشمس وغروبها في الدمام، واختيار الزائر من الزر يغلب */
 function qfNight(){const d=new Date(Date.now()+108e5),h=d.getUTCHours()+d.getUTCMinutes()/60,n=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5,b=6.283*(n-81)/364,noon=11.66-(9.87*Math.sin(2*b)-7.53*Math.cos(b)-1.5*Math.sin(b))/60,half=6.07-.81*Math.cos(6.283*(n+10)/365);return h<noon-half||h>noon+half}
 function qfDark(){let m=null;try{m=sessionStorage.getItem('nahda-dark')}catch(e){}return m==null?qfNight():m=='1'}</script>
@@ -385,13 +387,17 @@ new IntersectionObserver(e=>$('mb').classList.toggle('off',e[0].isIntersecting),
  /* كل صف يمشي وحده بهدوء، ويُسحب بالإصبع أو الفأرة يمينًا ويسارًا، ثم يكمل من مكانه */
  [...$('rows').children].forEach((w,n)=>{const d=w.firstChild,dr=still?0:n==1?1:-1;let x=0,v=0,L=0,on=false,hov=false,dn=null,mvd=false,t0=0,raf=0;
  const put=()=>{if(L){x%=L;if(x>0)x-=L}d.style.transform=`translate3d(${x}px,0,0)`},size=()=>{const l=(d.scrollWidth+14)/2;if(L&&l)x*=l/L;L=l;put()},
- tick=t=>{const s=Math.min(.05,(t-t0)/1000);t0=t;if(!dn){x+=v*s;v*=Math.exp(-s*3.2);if(Math.abs(v)<4)v=0;if(!hov&&!v)x+=dr*L/200*s;put()}raf=on?requestAnimationFrame(tick):0};
+ tick=t=>{const s=Math.min(.2,(t-t0)/1000);t0=t;if(!dn){x+=v*s;v*=Math.exp(-s*3.2);if(Math.abs(v)<4)v=0;if(!hov&&!v)x+=dr*L/200*s;put()}raf=on?requestAnimationFrame(tick):0};
  size();addEventListener('resize',size);
  new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!raf){size();t0=performance.now();raf=requestAnimationFrame(tick)}},{rootMargin:'100px 0px'}).observe(w);
  const near=new IntersectionObserver(e=>{if(e[0].isIntersecting){near.disconnect();w.querySelectorAll('img').forEach(i=>i.loading='eager')}},{rootMargin:'900px 0px'});near.observe(w);
- w.onpointerdown=e=>{if(e.button||dn)return;mvd=false;v=0;dn={id:e.pointerId,x:e.clientX,s:x,l:e.clientX,t:e.timeStamp}};
+ w.onpointerdown=e=>{if(e.pointerType=='touch'||e.button||dn)return;mvd=false;v=0;dn={id:e.pointerId,x:e.clientX,s:x,l:e.clientX,t:e.timeStamp}};
  w.onpointermove=e=>{if(!dn||e.pointerId!=dn.id)return;const g=e.clientX-dn.x;if(!mvd&&Math.abs(g)<7)return;if(!mvd){mvd=true;w.classList.add('dg');w.setPointerCapture(e.pointerId)}const h=Math.max(1,e.timeStamp-dn.t);v=v*.6+(e.clientX-dn.l)/h*400;dn.l=e.clientX;dn.t=e.timeStamp;x=dn.s+g;put()};
- const end=e=>{if(!dn||e.pointerId!=dn.id)return;if(e.timeStamp-dn.t>90||still)v=0;v=Math.max(-2200,Math.min(2200,v));dn=null;w.classList.remove('dg')};w.onpointerup=w.onpointercancel=end;addEventListener('pointerup',end);
+ const fin=e=>{if(e.timeStamp-dn.t>90||still)v=0;v=Math.max(-2200,Math.min(2200,v));dn=null;w.classList.remove('dg')},end=e=>{if(dn&&e.pointerId==dn.id)fin(e)};w.onpointerup=w.onpointercancel=end;addEventListener('pointerup',end);
+ /* اللمس بأحداثه الخاصة: الحركة الأفقية للصف، والرأسية لتمرير الصفحة */
+ w.addEventListener('touchstart',e=>{if(e.touches.length>1)return;const q=e.touches[0];mvd=false;v=0;dn={id:'t',x:q.clientX,y:q.clientY,s:x,l:q.clientX,t:e.timeStamp,m:0}},{passive:true});
+ w.addEventListener('touchmove',e=>{if(!dn||dn.id!='t'||dn.m<0)return;const q=e.touches[0],g=q.clientX-dn.x,u=q.clientY-dn.y;if(!dn.m){if(Math.abs(g)<5&&Math.abs(u)<5)return;if(Math.abs(u)>Math.abs(g)*1.2){dn.m=-1;return}dn.m=1;mvd=true;dn.x=q.clientX;dn.l=q.clientX;dn.s=x}if(e.cancelable)e.preventDefault();const h=Math.max(1,e.timeStamp-dn.t);v=v*.6+(q.clientX-dn.l)/h*400;dn.l=q.clientX;dn.t=e.timeStamp;x=dn.s+q.clientX-dn.x;put()},{passive:false});
+ for(const k of['touchend','touchcancel'])w.addEventListener(k,e=>{if(dn&&dn.id=='t')fin(e)});
  w.addEventListener('click',e=>{if(mvd){e.stopPropagation();e.preventDefault();mvd=false}},true);
  w.onpointerenter=e=>hov=e.pointerType=='mouse';w.onpointerleave=()=>hov=false;
  w.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();x-=e.deltaX;put()}},{passive:false});
