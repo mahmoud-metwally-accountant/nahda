@@ -266,7 +266,8 @@ nav a[aria-current=true]{text-decoration:underline;text-underline-offset:8px;tex
 body.dark .mb .btn:not(.o){color:#fff}
 #life .mo{display:none}.film{border-radius:12px;aspect-ratio:4/3}.film i{width:68px;height:68px;margin:-34px}.film i::after{left:27px;top:21px;border-left-width:20px;border-block-width:13px}
 .tr article{min-height:480px}section{padding-block:56px}#about .vis2 .slot{min-height:0}.rw button{height:150px}}
-@media(min-width:701px){#school3d .qflv .zl{top:80px;transform:none;max-height:calc(100% - 100px)}}</style>
+@media(min-width:701px){#school3d .qflv .zl{top:80px;transform:none;max-height:calc(100% - 100px)}}#about .slot img{transition:opacity .9s}#about .slot .t2{position:absolute;inset:0;opacity:0}#about .slot .t2.on{opacity:1}#about .dts{position:absolute;z-index:2;inset:auto 0 0;display:flex;justify-content:center;padding:26px 0 2px;background:linear-gradient(transparent,#0f103699)}#about .dts button{display:grid;place-items:center;position:static;min-height:36px;width:30px;padding:0;background:none;box-shadow:none;border:0;cursor:pointer}#about .dts i{width:9px;height:9px;border-radius:9px;background:#ffffff8c;transition:width .3s,background .3s}#about .dts [aria-current=true] i{width:24px;background:#fff}@media(prefers-reduced-motion:reduce){#about .slot img{transition:none}}
+</style>
 </head>
 <body><script>if(qfDark())document.body.classList.add('dark')</script>
 <div id="cur" aria-hidden="true"><img src="img/logo-mark.png" alt="" width="58" height="102"><b></b></div>
@@ -466,6 +467,13 @@ document.querySelectorAll('.slot').forEach(s=>{const id=s.dataset.s,im=new Image
  const put=async f=>{const b=await shrink(f,2000);show(b);await st('readwrite',o=>o.put(b,id))};
  up.onclick=()=>ask(put);un.onclick=()=>{show();st('readwrite',o=>o.delete(id))};
  s.ondragover=e=>e.preventDefault();s.ondrop=e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f&&document.body.classList.contains('edit'))put(f).catch(()=>{})}});
+/* صور المعلمين تتبدل وحدها ما دام القسم ظاهرًا، ومعلم مختلف في كل صورة */
+{const T=[['img/s-math.jpg','معلم الرياضيات يشرح لطلابه حول الطاولة','50% 12%'],['img/tc-skills.webp','معلم يشرح في حصة الكفايات أمام السبورة الذكية','74% 30%'],['img/r-cl2.jpg','معلم اللغة الإنجليزية يشرح كلمات جديدة','72% 30%'],['img/tc-fun.webp','معلم يشجع طالبًا في فعالية التعلم بالمرح','56% 40%'],['img/tc-science.webp','معلم يشرح الدرس على السبورة الذكية','48% 30%'],['img/tc-arabic.webp','كلمة في الاحتفاء باليوم العالمي للغة العربية','26% 30%']],
+S=document.querySelector('#about .slot'),D=document.createElement('div'),im=[S.querySelector('img')];let c=0,vis=false,hov=false,t=0,q=0;D.className='dts';D.innerHTML=T.map((v,i)=>`<button aria-label="${v[1]}" aria-current="${!i}"><i></i></button>`).join('');S.append(D);
+const own=()=>im[0].src.startsWith('blob:'),show=async i=>{const id=++q;if(!im[i]){const e=new Image();e.className='t2';e.alt=T[i][1];e.style.objectPosition=T[i][2];e.src=big(T[i][0]);im[i]=e;S.insertBefore(e,D)}try{await im[i].decode()}catch(e){if(id==q)t=performance.now();return}if(id!=q)return;c=i;t=performance.now();im.forEach((e,k)=>{k&&e.classList.toggle('on',k==i);e.ariaHidden=k!=i});[...D.children].forEach((b,k)=>b.setAttribute('aria-current',k==i))};
+D.onclick=e=>{const b=e.target.closest('button');if(b)show([...D.children].indexOf(b))};S.onpointerenter=e=>hov=e.pointerType=='mouse';S.onpointerleave=()=>hov=false;
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;t=performance.now()},{threshold:.4}).observe(S);
+setInterval(()=>{D.hidden=own();if(own()){im.forEach((e,k)=>k&&e.classList.remove('on'));return}if(vis&&!hov&&!still&&!document.hidden&&!D.contains(document.activeElement)&&performance.now()-t>4500){t=performance.now();show((c+1)%T.length)}},300)}
 $('ed').onclick=()=>{const on=document.body.classList.toggle('edit');$('ed').textContent=on?'إنهاء التبديل':'تبديل الصور';$('ed').setAttribute('aria-pressed',on);$('rup').hidden=!on;refresh()};
 let refresh=()=>{};
 if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!/[?&]edit\b/.test(location.search))$('ed').hidden=true;
