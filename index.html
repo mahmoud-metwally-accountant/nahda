@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel='icon' href='img/logo-mark.png'><script>if('scrollRestoration' in history)history.scrollRestoration='manual';try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}</script>
-<title>مدارس نهضة التعليم</title><meta name="ver" content="20261225-3">
+<title>مدارس نهضة التعليم</title><meta name="ver" content="20261225-4">
 <script>/* إن كانت النسخة المحفوظة في المتصفح قديمة تُفتح الجديدة فورًا قبل أن يلمس الزائر الصفحة */
 {let u=0;for(const k of['touchstart','wheel','keydown','pointerdown'])addEventListener(k,()=>u=1,{once:true,passive:true});const g=t=>(t.match(/name="ver" content="([^"]+)/)||[])[1],m=document.querySelector('meta[name=ver]').content;if(location.protocol!='file:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=g(t);if(!n||n==m)return;try{if(sessionStorage.nv==n)return;sessionStorage.nv=n}catch(e){return}if(!u)location.reload()}).catch(()=>{})}</script>
 <script>/* ليل أو نهار حسب شروق الشمس وغروبها في الدمام، واختيار الزائر من الزر يغلب */
@@ -245,6 +245,10 @@ main>section:not(#top){border-top:1px solid var(--line)}
 #rows{margin-top:20px;overflow:hidden}#life{padding-inline:0;overflow:hidden}#life .mo{padding-inline:max(5vw,18px);margin-top:14px;border-radius:0}#life .mo .slot{border-radius:12px}
 .soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 #go3{position:absolute;z-index:8;bottom:clamp(20px,4vh,40px);left:50%;transform:translateX(-50%);min-height:52px;padding:0 24px;border:0;border-radius:99px;background:#fff;color:#2b2d80;font-weight:600;white-space:nowrap;box-shadow:0 8px 30px #0006}#go3[hidden]{display:none}#go3:hover{background:#96509c;color:#fff}
+#here{position:absolute;z-index:3;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .3s}#here b{position:absolute;bottom:20px;left:0;transform:translateX(-50%);white-space:nowrap;background:#96509c;color:#fff;border-radius:99px;padding:7px 18px;font-size:16px;box-shadow:0 6px 20px #0006}#here::before{content:"";position:absolute;left:-2px;bottom:0;width:4px;height:22px;background:#96509c;border-radius:4px}
+#way{position:absolute;z-index:8;bottom:clamp(16px,4vh,40px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:22px;width:max-content;max-width:calc(100% - 40px);background:#fff;color:#1b1c3a;border-radius:18px;padding:14px 20px;box-shadow:0 10px 34px #0006;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}#way p{margin:0;font-size:16px;line-height:1.6}#way p b{display:block;font-size:18px;color:#2b2d80}#way .btn{flex:none;background:#2b2d80;color:#fff}#way .btn:hover{background:#96509c}
+.farv #way{opacity:1;visibility:visible}.farv #here{opacity:1}.farv .hello,.farv #go3{opacity:0!important;visibility:hidden!important}.farv .hello .btn{pointer-events:none}#school3d .qflv.far>button{opacity:0!important;pointer-events:none!important}.flyon #way,.flyon #here{display:none}
+@media(max-width:700px){#way{left:auto;right:14px;transform:none;bottom:14px;width:calc(100% - 78px);max-width:none;display:grid;gap:10px;padding:12px 14px;border-radius:16px}#way p{font-size:14px}#way p b{font-size:16px}#way .btn{text-align:center;justify-content:center}#here b{font-size:14px;padding:5px 14px}}
 .hello,#go3{transition:opacity .25s,visibility .25s,background .2s}.calm .hello:not(:focus-within),.calm #go3{opacity:0;visibility:hidden}.calm .hello:not(:focus-within) .btn{pointer-events:none}
 .hello,#school3d:not(.live) .hello{--ht:clamp(76px,10vh,108px)}.hello{top:var(--ht)}#school3d:not(.live) .hello{top:0;padding-top:var(--ht)}
 @media(max-width:700px){.hello,#school3d:not(.live) .hello{--ht:64px}.hello{padding-inline:10px}.hello h1{font-size:clamp(19px,6.3vw,32px);white-space:nowrap}#school3d .qflv .zl{max-height:calc(100% - 100px);overflow-y:auto;overscroll-behavior:contain}.hello p{margin:0 auto 10px;font-size:14.5px}.hello .btn{min-height:44px;padding-block:0}}
@@ -290,6 +294,8 @@ body.dark .mb .btn:not(.o){color:#fff}
  <div class="bt" id="b3"><h2>أهلًا وسهلًا، تفضّلوا بالدخول</h2></div>
  <div id="door" aria-hidden="true"><img data-src="img/r-hall.jpg" alt=""><div><h2>أهلًا بكم في نهضة التعليم</h2></div></div>
  <button id="go3" hidden></button>
+ <div id="here" aria-hidden="true"><b>مدارس نهضة التعليم</b></div>
+ <div id="way"><p><b>كيف تصلون إلينا؟</b>حي النهضة بالدمام، على بُعد نحو 500 متر من طريق الملك عبدالعزيز.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=26.3772285,50.1440856" target="_blank" rel="noopener">الاتجاهات إلى المدرسة</a></div>
 </div></section>
 
 <div role="navigation" id="toc" aria-label="أقسام الصفحة"><a href="#about">تعرّفوا علينا</a><a href="#tracks">المساران</a><a href="#tour">الجولة</a><a href="#life">الحياة اليومية</a><a href="#fees">الرسوم</a><a href="#news">الأخبار</a><a href="#join">التسجيل</a></div>
@@ -328,7 +334,7 @@ body.dark .mb .btn:not(.o){color:#fff}
 <section id="news"><div class="in"><div class="sh"><span class="kn"><b>6</b>الأخبار</span><h2>آخر الأخبار</h2><p>أحدث ما نشرته المدرسة. اضغطوا على الخبر لمشاهدته على إنستجرام.</p></div><ul class="nw" id="nw"></ul></div></section>
 
 <section id="join"><div class="in rg"><div><div class="sh"><span class="kn"><b>7</b>التسجيل</span><h2>خطوة واحدة ونتواصل معكم</h2><p>اكتبوا البيانات الأساسية فقط، ونستكمل الباقي معكم عند التواصل.</p></div>
-<ul class="ct"><li>الجوال<a href="tel:0533644477" dir="ltr">0533644477</a></li><li>الهاتف<a href="tel:0138225455" dir="ltr">0138225455</a></li><li>واتساب<a href="https://wa.me/966533644477" target="_blank" rel="noopener">ابدأ محادثة</a></li><li>العنوان<a href="https://www.google.com/maps/search/?api=1&query=26.3772285,50.1440856" target="_blank" rel="noopener">الدمام، حي النهضة</a></li><li>تقييم خرائط جوجل<span>4.3 من 5، من 100 تقييم</span></li><li>الدوام<span>الأحد إلى الخميس، 7:00 إلى 1:30</span></li></ul></div>
+<ul class="ct"><li>الجوال<a href="tel:0533644477" dir="ltr">0533644477</a></li><li>الهاتف<a href="tel:0138225455" dir="ltr">0138225455</a></li><li>واتساب<a href="https://wa.me/966533644477" target="_blank" rel="noopener">ابدأ محادثة</a></li><li>العنوان<a href="https://www.google.com/maps/dir/?api=1&destination=26.3772285,50.1440856" target="_blank" rel="noopener">الدمام، حي النهضة</a></li><li>تقييم خرائط جوجل<span>4.3 من 5، من 100 تقييم</span></li><li>الدوام<span>الأحد إلى الخميس، 7:00 إلى 1:30</span></li></ul></div>
 <form id="fm"><label class="w">اسم ولي الأمر<input id="i1" autocomplete="name" required></label><label>رقم الجوال<input id="i2" type="tel" inputmode="tel" autocomplete="tel" required></label><label>اسم الطالب<input id="i3" required></label><label>المرحلة<select id="i4"><option>الابتدائية</option><option>المتوسطة</option><option>الثانوية</option></select></label><label>المسار<select id="i5"><option>الوطني</option><option>الدولي</option><option>أحتاج إلى استشارة</option></select></label><button class="btn w" id="sb">أرسل الطلب عبر واتساب</button><p class="w" id="done" role="status"></p></form></div></section>
 </main>
 <footer><div class="in ft"><div><a class="logo" href="#top"><img src="img/logo-mark.png" alt="" width="25" height="44"><span>مدارس نهضة التعليم<small>Education Renaissance Schools</small></span></a><p>مدارس أهلية للبنين في حي النهضة بالدمام.<br>ترخيص رقم <span dir="ltr">520-21483</span></p></div>
@@ -410,7 +416,7 @@ const fee=k=>{for(const b of $('seg').children)b.setAttribute('aria-pressed',b.d
 $('seg').onclick=e=>{const b=e.target.closest('button');if(b)fee(b.dataset.k)};
 $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('on'));$('nav').onclick=()=>{$('nav').classList.remove('on');$('menu').setAttribute('aria-expanded',false)};
 /* ===== المشهد الحي لمبنى المدرسة ===== */
-{const box=$('school3d'),showPhoto=()=>{box.classList.remove('live');$('go3').hidden=true};
+{const box=$('school3d'),showPhoto=()=>{box.classList.remove('live','farv');$('go3').hidden=true};
  const riyadh=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());return +p[0].value%24+ +p[2].value/60};
  const setDark=v=>{const z=v?'-n':'';if(!$('still').src.endsWith('hero'+z+'.webp')){$('stm').srcset='img/hero-m'+z+'.webp';$('still').src='img/hero'+z+'.webp'}document.body.classList.toggle('dark',v);$('dk').setAttribute('aria-pressed',v);$('dk').textContent=v?'الوضع الفاتح':'الوضع الداكن'};
  /* إضاءة المبنى تتبع وضع الصفحة: نهار في الفاتح، وليل في الداكن، ولا تتغير مع النزول */
@@ -429,13 +435,13 @@ $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.
   o.fillStyle='#24246e';o.fillRect(0,0,896,424);if(im&&im.complete&&im.naturalWidth)o.drawImage(im,0,0,P,H);o.fillStyle='#ffd86b';o.fillRect(P,0,6,H);
   o.save();o.textAlign='center';o.textBaseline='middle';o.direction='rtl';o.fillStyle='#fff';o.font='700 70px "Alexandria","Cairo",sans-serif';o.fillText('فُتح باب',X,78);o.fillText('التسجيل',X,166);
   o.fillStyle='#d9a92c';o.beginPath();o.roundRect(P+20,236,296,84,16);o.fill();o.direction='ltr';o.fillStyle='#07072a';o.font='800 50px "Alexandria","Cairo",sans-serif';o.fillText('0533644477',X+3,280,276);o.restore();return true};
- const start=()=>{const sc=document.createElement('script');sc.src='live/scene.js?v=18';sc.onerror=showPhoto;
+ const start=()=>{const sc=document.createElement('script');sc.src='live/scene.js?v=19';sc.onerror=showPhoto;
   sc.onload=()=>{if(!window.QFScene||!QFScene.ok())return showPhoto();
    try{window.school3d=QFScene.mount(box,{field:'school',shape:'nahda',theme:'#2b2d80',frac:.8,
     name:{ar:'مدارس نهضة التعليم الأهلية',en:'Nahdat Al Taaleem Private School',sub:'بنين',subEn:'For Boys',stages:[['المرحلة الابتدائية','Primary'],['المرحلة الابتدائية','Primary School'],['المرحلة الثانوية','High School']]},
     logo:'img/logo-mark.png',ads:Array(6).fill('فتح باب التسجيل - 0533644477'),hol:[],
     values:[{id:0,name:'الابتدائية',t:'',pct:100},{id:1,name:'المتوسطة',t:'',pct:100},{id:2,name:'الثانوية',t:'',pct:100},{id:3,name:'الروضة والبنات',t:'يفتتح قريبًا',pct:0}],
-    onpick:id=>{const k=['الابتدائية','المتوسطة','الثانوية'][id];if(id===''||!k)return;fee(k);$('i4').value=k;$('fees').scrollIntoView()},onready:()=>{box.classList.add('live');put();$('go3').textContent='ادخلوا المدرسة';$('go3').hidden=still;$('go3').onclick=fly},onfail:showPhoto})}catch(e){showPhoto()}};
+    onpick:id=>{const k=['الابتدائية','المتوسطة','الثانوية'][id];if(id===''||!k)return;fee(k);$('i4').value=k;$('fees').scrollIntoView()},onfar:(f,p)=>{box.classList.toggle('farv',f);if(f)$('here').style.transform=`translate(${p[0]}px,${p[1]}px)`},onready:()=>{box.classList.add('live');put();$('go3').textContent='ادخلوا المدرسة';$('go3').hidden=still;$('go3').onclick=fly},onfail:showPhoto})}catch(e){showPhoto()}};
   document.head.appendChild(sc)};
  /* ===== الطيران إلى داخل المدرسة: كل سطر لقطة [موضع النزول، x، y، z، الدوران، الميل، البعد] ===== */
  let fly=()=>{};
@@ -455,7 +461,7 @@ $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.
   setInterval(()=>{if(!document.hidden&&window.school3d&&scrollY<innerHeight)school3d._t.touch()},9000)}
  /* الكلام والأزرار تختفي ما دام الزائر يحرّك المدرسة أو يختار مكانًا، وتعود حين يرفع إصبعه */
  {let from=null,hold=false,tm=0,out=false;const list=()=>{const l=box.querySelector('.qflv .zl');return l&&!l.hidden},hide=()=>{clearTimeout(tm);box.classList.add('calm')},back=ms=>{clearTimeout(tm);tm=setTimeout(()=>{if(!hold&&!list())box.classList.remove('calm')},ms)};
-  box.addEventListener('pointerdown',e=>{if(e.target.closest('.hello .btn,#go3,.qflv .zb,.qflv .zl,.qflv button'))return;if(from&&e.pointerType=='touch'){hold=true;return hide()}from=[e.clientX,e.clientY]},{capture:true,passive:true});
+  box.addEventListener('pointerdown',e=>{if(e.target.closest('.hello .btn,#go3,#way,.qflv .zb,.qflv .zl,.qflv button'))return;if(from&&e.pointerType=='touch'){hold=true;return hide()}from=[e.clientX,e.clientY]},{capture:true,passive:true});
   box.addEventListener('pointermove',e=>{if(!from||hold)return;const x=Math.abs(e.clientX-from[0]),y=Math.abs(e.clientY-from[1]);if(e.pointerType=='touch'?x>7&&x>y:x+y>7){hold=true;hide()}},{capture:true,passive:true});
   const up=()=>{if(!from)return;from=null;if(hold){hold=false;back(150)}};for(const n of ['pointerup','pointercancel','blur'])addEventListener(n,up,{capture:true,passive:true});
   /* لمس أي مكان خارج القائمة يغلقها */
