@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel='icon' href='img/logo-mark.png'><script>if('scrollRestoration' in history)history.scrollRestoration='manual';try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}</script>
-<title>مدارس نهضة التعليم</title><meta name="ver" content="20261225-13">
+<title>مدارس نهضة التعليم</title><meta name="ver" content="20261226-1">
 <script>/* إن كانت النسخة المحفوظة في المتصفح قديمة تُفتح الجديدة فورًا قبل أن يلمس الزائر الصفحة */
 {let u=0;for(const k of['touchstart','wheel','keydown','pointerdown'])addEventListener(k,()=>u=1,{once:true,passive:true});const g=t=>(t.match(/name="ver" content="([^"]+)/)||[])[1],m=document.querySelector('meta[name=ver]').content;if(location.protocol!='file:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=g(t);if(!n||n==m)return;try{if(sessionStorage.nv==n)return;sessionStorage.nv=n}catch(e){return}if(!u)location.reload()}).catch(()=>{})}</script>
 <script>/* ليل أو نهار حسب شروق الشمس وغروبها في الدمام، واختيار الزائر من الزر يغلب */
@@ -411,6 +411,9 @@ new IntersectionObserver(e=>$('mb').classList.toggle('off',e[0].isIntersecting),
  w.addEventListener('focusin',e=>{w.scrollLeft=0;if(e.target.matches(':focus-visible')){x=20-e.target.offsetLeft+d.offsetLeft;v=0;put()}})})}
 {const h=document.querySelector('header'),f=()=>h.classList.toggle('on',scrollY>$('top').offsetHeight-90||$('nav').classList.contains('on'));addEventListener('scroll',f,{passive:true});$('menu').addEventListener('click',()=>setTimeout(f));$('nav').addEventListener('click',()=>setTimeout(f));f()}
 $('nw').innerHTML=NW.map(n=>`<li><a href="https://www.instagram.com/reel/${n[4]}/" target="_blank" rel="noopener"><img src="${big(n[3])}" alt="" loading="lazy"><time>${n[0]}</time><h3>${n[1]}</h3><p>${n[2]}</p></a></li>`).join('');
+/* الجديد من إنستجرام: إن وُجد في live/news.json حلّ محل الأخبار المكتوبة أعلاه */
+fetch('live/news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(l=>{if(!Array.isArray(l)||!l.length)return;const E=(t,k={})=>Object.assign(document.createElement(t),k),D=new Intl.DateTimeFormat('ar-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Riyadh'});
+$('nw').replaceChildren(...l.slice(0,3).map(n=>{const a=E('a',{href:/^https:/.test(n.u)?n.u:'https://www.instagram.com/nahdaedu.sa/',target:'_blank',rel:'noopener'}),i=E('li');a.append(E('img',{src:n.i,alt:'',loading:'lazy'}),E('time',{dateTime:n.d,textContent:D.format(new Date(n.d))}),E('h3',{textContent:n.h}),E('p',{textContent:n.p}));i.append(a);return i}))}).catch(()=>{});
 $('seg').innerHTML=Object.keys(FE).map(k=>`<button data-k="${k}"><strong>${k}</strong><b>${FE[k][0]}</b><em>ريال بعد خصم 25%</em><small><span>عند الدفع مقدمًا</span><span>${FE[k][1]}</span></small><small><span>لغير السعودي شاملة الضريبة</span><span>${FE[k][2]}</span></small></button>`).join('');
 const fee=k=>{for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.k==k);$('i4').value=k};fee('الابتدائية');
 $('seg').onclick=e=>{const b=e.target.closest('button');if(b)fee(b.dataset.k)};
