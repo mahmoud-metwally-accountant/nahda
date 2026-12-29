@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel='icon' href='img/logo-mark.png'><script>if('scrollRestoration' in history)history.scrollRestoration='manual';try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}</script>
-<title>مدارس نهضة التعليم</title><meta name="ver" content="20261229-4">
+<title>مدارس نهضة التعليم</title><meta name="ver" content="20261229-5">
 <script>/* إن كانت النسخة المحفوظة في المتصفح قديمة تُفتح الجديدة فورًا قبل أن يلمس الزائر الصفحة */
 {let u=0;for(const k of['touchstart','wheel','keydown','pointerdown'])addEventListener(k,()=>u=1,{once:true,passive:true});const g=t=>(t.match(/name="ver" content="([^"]+)/)||[])[1],m=document.querySelector('meta[name=ver]').content;if(location.protocol!='file:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=g(t);if(!n||n==m)return;try{if(sessionStorage.nv==n)return;sessionStorage.nv=n}catch(e){return}if(!u)location.reload()}).catch(()=>{})}</script>
 <script>/* ليل أو نهار حسب شروق الشمس وغروبها في الدمام، واختيار الزائر من الزر يغلب */
@@ -441,7 +441,7 @@ $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.
   o.fillStyle='#d9a92c';o.beginPath();o.roundRect(P+20,236,296,84,16);o.fill();o.direction='ltr';o.fillStyle='#07072a';o.font='800 50px "Alexandria","Cairo",sans-serif';o.fillText('0533644477',X+3,280,276);o.restore();return true};
  /* الشكل الجديد أولًا. إن تعذّر على الجهاز، أو كان بطيئًا في زيارة سابقة، يعمل المشهد السابق، ثم الصورة */
  let fx=1;try{fx=localStorage.getItem('qf-fx2')!=='0'&&!(+(/Chrome\/(\d+)/.exec(navigator.userAgent)||[])[1]<110)}catch(e){}
- const start=()=>{const sc=document.createElement('script'),fail=()=>{if(!fx)return showPhoto();fx=0;try{localStorage.setItem('qf-fx2',0)}catch(e){}start()};sc.src=fx?'live/scene-fx.js?v=4':'live/scene.js?v=27';sc.onerror=fail;
+ const start=()=>{const sc=document.createElement('script'),fail=()=>{if(!fx)return showPhoto();fx=0;try{localStorage.setItem('qf-fx2',0)}catch(e){}start()};sc.src=fx?'live/scene-fx.js?v=5':'live/scene.js?v=28';sc.onerror=fail;
   sc.onload=()=>{if(!window.QFScene||!QFScene.ok())return showPhoto();
    try{window.school3d=QFScene.mount(box,{field:'school',shape:'nahda',theme:'#2b2d80',frac:.8,
     name:{ar:'مدارس نهضة التعليم الأهلية',en:'Nahdat Al Taaleem Private School',sub:'بنين',subEn:'For Boys',stages:[['المرحلة الابتدائية','Primary'],['المرحلة الابتدائية','Primary School'],['المرحلة الثانوية','High School']]},
